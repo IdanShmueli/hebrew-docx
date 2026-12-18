@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hebrew-docx"
+version = "0.1.0"
+description = "Right-to-left (Hebrew, Arabic) Word .docx files with python-docx: correct bidi runs, RTL footnotes, a table of contents filled without Word, embedded fonts, and a checker."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Idan Shmueli" }]
+keywords = ["docx", "word", "python-docx", "rtl", "hebrew", "arabic", "bidi", "footnotes", "ooxml"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Hebrew",
+    "Natural Language :: Arabic",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Office Suites",
+    "Topic :: Text Processing :: Markup :: XML",
+]
+dependencies = ["python-docx>=1.1", "lxml>=4.9"]
+
+[project.optional-dependencies]
+bake = ["pypdf>=4"]
+test = ["pytest>=7", "pypdf>=4"]
+
+[project.scripts]
+hebrew-docx = "hebrew_docx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hebrew_docx = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = ["UP031"]  # %-formatting is used on purpose for XML templates
